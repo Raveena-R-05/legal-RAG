@@ -1,152 +1,204 @@
-# ⚖ LawSphere — AI Legal Document Assistant
+# LawSphere – AI-Powered Legal Document Assistant
 
-A full-stack RAG app: upload legal PDFs → ask questions → get AI answers powered by Google Gemini.
+## Overview
 
----
+LawSphere is a Retrieval-Augmented Generation (RAG) based legal document assistant that allows users to upload legal PDF documents, extract and process their content, and prepare the documents for AI-powered question answering.
 
-## ✅ Prerequisites — Install These First
-
-### 1. Java 21
-Download from: https://www.oracle.com/java/technologies/downloads/#java21
-- Choose: Windows → x64 Installer
-- After install, verify in terminal: `java -version` (should show 21)
-
-### 2. Maven 3.8+
-Download from: https://maven.apache.org/download.cgi
-- Download: apache-maven-3.x.x-bin.zip
-- Extract to C:\Program Files\Apache\Maven
-- Add to PATH: C:\Program Files\Apache\Maven\bin
-- Verify: `mvn -version`
-
-### 3. Node.js 18+ (includes npm)
-Download from: https://nodejs.org → choose LTS version
-- Verify: `node -v` and `npm -v`
-
-### 4. VS Code Extensions (install from Extensions panel in VS Code)
-- **Extension Pack for Java** (by Microsoft) — for Java/Spring Boot support
-- **Spring Boot Extension Pack** (by VMware) — adds Spring Boot run buttons
-- **ES7+ React/Redux/React-Native snippets** (by dsznajder) — for React
-- **Prettier** (optional, for formatting)
+The application uses a React frontend and Spring Boot backend to manage document uploads, text extraction, chunking, and AI integration.
 
 ---
 
-## 🔑 Step 1 — Add Your Gemini API Key (ONLY change needed)
+## Features
 
-Open this file:
-```
-backend/src/main/resources/application.properties
-```
-
-Find this line and replace `YOUR_GEMINI_API_KEY` with your actual key:
-```properties
-gemini.api.key=YOUR_GEMINI_API_KEY
-```
-
-Get a free key at: https://aistudio.google.com/app/apikey
-(Sign in with Google → Create API Key → Copy it)
+* Upload legal PDF documents
+* Extract text using Apache PDFBox
+* Automatic document chunking
+* Store processed document chunks in H2 Database
+* Gemini API integration for AI-powered responses
+* Modern React-based user interface
+* Spring Boot REST APIs
 
 ---
 
-## ▶ Step 2 — Run the Backend
+## Technology Stack
 
-Open a terminal in VS Code (Terminal → New Terminal):
+### Frontend
+
+* React.js
+* Axios
+* React Router
+
+### Backend
+
+* Spring Boot
+* Java 21
+* Maven
+
+### Database
+
+* H2 Database
+
+### AI & Document Processing
+
+* Google Gemini API
+* Apache PDFBox
+
+---
+
+## Project Architecture
+
+User Uploads PDF
+
+↓
+
+React Frontend
+
+↓
+
+Spring Boot REST API
+
+↓
+
+PDFBox Text Extraction
+
+↓
+
+Chunk Generation
+
+↓
+
+H2 Database Storage
+
+↓
+
+Gemini API Integration
+
+↓
+
+AI Response Generation
+
+---
+
+## Workflow
+
+### Document Upload
+
+1. User uploads a PDF document.
+2. Backend receives the file.
+3. PDFBox extracts text from the document.
+4. Text is split into smaller chunks.
+5. Processed chunks are stored for retrieval.
+
+### AI Query Processing
+
+1. User asks a question.
+2. Relevant document content is retrieved.
+3. Context is sent to Gemini API.
+4. AI-generated response is returned to the user.
+
+---
+
+## Folder Structure
+
+lawsphere/
+
+├── backend/
+
+│ ├── controller/
+
+│ ├── service/
+
+│ ├── repository/
+
+│ ├── entity/
+
+│ └── resources/
+
+│
+
+├── frontend/
+
+│ ├── src/
+
+│ │ ├── components/
+
+│ │ ├── pages/
+
+│ │ └── services/
+
+│
+
+└── README.md
+
+---
+
+## Installation
+
+### Backend
+
 ```bash
 cd backend
 mvn spring-boot:run
 ```
 
-Wait for: `Started LegalRagApplication` in the logs.
-Backend runs at: **http://localhost:8080**
+Backend runs on:
 
----
+```text
+http://localhost:8080
+```
 
-## ▶ Step 3 — Run the Frontend
+### Frontend
 
-Open a second terminal in VS Code:
 ```bash
 cd frontend
 npm install
 npm start
 ```
 
-Browser opens at: **http://localhost:3000**
+Frontend runs on:
 
----
-
-## 🚀 How to Use
-
-1. Go to **Upload** tab → select a legal PDF → click **Upload & Index**
-   - Wait for "Document uploaded successfully" (may take 30–60 sec for large files)
-2. Go to **Ask AI** tab → type your question → press Enter
-3. LawSphere retrieves relevant clauses and Gemini answers from the document
-
----
-
-## 📁 Project Structure
-
-```
-lawsphere/
-├── backend/                    ← Spring Boot 3 + Java 21
-│   ├── pom.xml
-│   └── src/main/
-│       ├── java/com/project/legal_rag/
-│       │   ├── LegalRagApplication.java
-│       │   ├── config/CorsConfig.java
-│       │   ├── controller/
-│       │   │   ├── UploadController.java   POST /api/upload
-│       │   │   └── ChatController.java     POST /api/chat
-│       │   ├── service/
-│       │   │   ├── PdfService.java         PDFBox text extraction
-│       │   │   ├── ChunkService.java       500-char chunks, 100 overlap
-│       │   │   ├── GeminiService.java      Embeddings + answers
-│       │   │   ├── SimilarityService.java  Cosine similarity
-│       │   │   ├── RetrievalService.java   Top-3 chunk retrieval
-│       │   │   └── DocumentService.java    Upload pipeline
-│       │   ├── entity/DocumentChunk.java
-│       │   ├── repository/DocumentChunkRepository.java
-│       │   └── dto/ ChatRequest/Response, UploadResponse
-│       └── resources/application.properties  ← ADD YOUR KEY HERE
-│
-└── frontend/                   ← React 18
-    ├── package.json
-    ├── public/index.html
-    └── src/
-        ├── App.js
-        ├── index.js / index.css
-        ├── services/api.js
-        ├── components/Navbar.js
-        └── pages/
-            ├── Home.js
-            ├── Upload.js
-            └── Chat.js
+```text
+http://localhost:3000
 ```
 
 ---
 
-## ⚙ Configuration (application.properties)
+## Configuration
 
-| Property | Default | Description |
-|---|---|---|
-| `gemini.api.key` | `YOUR_GEMINI_API_KEY` | **Required** |
-| `server.port` | `8080` | Backend port |
-| `chunking.chunk-size` | `500` | Characters per chunk |
-| `chunking.overlap` | `100` | Overlap between chunks |
-| `cors.allowed-origins` | `http://localhost:3000` | Frontend URL |
+Update the Gemini API key in:
 
----
+```properties
+backend/src/main/resources/application.properties
+```
 
-## ⚠ Common Issues
-
-| Problem | Fix |
-|---|---|
-| `Port 8080 already in use` | Stop any other Spring Boot app running |
-| `403 / API key invalid` | Double-check your Gemini key in application.properties |
-| `No text extracted` | Make sure your PDF has selectable text (not a scanned image) |
-| `npm install fails` | Make sure Node 18+ is installed |
-| `mvn not found` | Add Maven bin folder to your system PATH |
+```properties
+gemini.api.key=YOUR_GEMINI_API_KEY
+```
 
 ---
 
-## 📝 Notes
-- H2 is **in-memory** — documents are lost when backend restarts. Re-upload after each restart.
-- Gemini free tier: ~15 requests/min. Large PDFs (50+ pages) may take 1–2 minutes to index.
+## Learning Outcomes
+
+* Built a full-stack application using React and Spring Boot.
+* Implemented PDF text extraction using Apache PDFBox.
+* Developed document chunking logic for RAG systems.
+* Integrated external AI services using REST APIs.
+* Designed RESTful backend services and frontend API communication.
+
+---
+
+## Future Enhancements
+
+* PostgreSQL integration
+* Vector database support
+* Advanced semantic search
+* Authentication and user management
+* Cloud deployment using AWS or Render
+
+---
+
+## Author
+
+Raveena R
+
+Final Year CSBS Student
