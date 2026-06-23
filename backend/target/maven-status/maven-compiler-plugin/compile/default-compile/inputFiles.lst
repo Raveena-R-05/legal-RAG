@@ -1,0 +1,15 @@
+C:\Users\ravee\Downloads\lawsphere-final\lawsphere\backend\src\main\java\com\project\legal_rag\dto\ChatRequest.java
+C:\Users\ravee\Downloads\lawsphere-final\lawsphere\backend\src\main\java\com\project\legal_rag\repository\DocumentChunkRepository.java
+C:\Users\ravee\Downloads\lawsphere-final\lawsphere\backend\src\main\java\com\project\legal_rag\config\CorsConfig.java
+C:\Users\ravee\Downloads\lawsphere-final\lawsphere\backend\src\main\java\com\project\legal_rag\controller\ChatController.java
+C:\Users\ravee\Downloads\lawsphere-final\lawsphere\backend\src\main\java\com\project\legal_rag\service\PdfService.java
+C:\Users\ravee\Downloads\lawsphere-final\lawsphere\backend\src\main\java\com\project\legal_rag\service\RetrievalService.java
+C:\Users\ravee\Downloads\lawsphere-final\lawsphere\backend\src\main\java\com\project\legal_rag\dto\ChatResponse.java
+C:\Users\ravee\Downloads\lawsphere-final\lawsphere\backend\src\main\java\com\project\legal_rag\service\SimilarityService.java
+C:\Users\ravee\Downloads\lawsphere-final\lawsphere\backend\src\main\java\com\project\legal_rag\dto\UploadResponse.java
+C:\Users\ravee\Downloads\lawsphere-final\lawsphere\backend\src\main\java\com\project\legal_rag\controller\UploadController.java
+C:\Users\ravee\Downloads\lawsphere-final\lawsphere\backend\src\main\java\com\project\legal_rag\service\ChunkService.java
+C:\Users\ravee\Downloads\lawsphere-final\lawsphere\backend\src\main\java\com\project\legal_rag\service\DocumentService.java
+C:\Users\ravee\Downloads\lawsphere-final\lawsphere\backend\src\main\java\com\project\legal_rag\entity\DocumentChunk.java
+C:\Users\ravee\Downloads\lawsphere-final\lawsphere\backend\src\main\java\com\project\legal_rag\LegalRagApplication.java
+C:\Users\ravee\Downloads\lawsphere-final\lawsphere\backend\src\main\java\com\project\legal_rag\service\GeminiService.java

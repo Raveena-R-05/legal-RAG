@@ -1,0 +1,11 @@
+backend/target/
+frontend/node_modules/
+frontend/build/
+
+.vscode/
+.idea/
+
+*.log
+.env
+
+application-local.properties

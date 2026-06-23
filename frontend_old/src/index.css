@@ -1,0 +1,23 @@
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --ink: #0f0e17;
+  --gold: #c9a84c;
+  --gold-light: #e2c77a;
+  --parchment: #f4f0e8;
+  --surface: rgba(255,255,255,0.04);
+  --border: rgba(201,168,76,0.2);
+  --text: rgba(244,240,232,0.88);
+  --muted: rgba(244,240,232,0.4);
+  --radius: 6px;
+}
+
+body {
+  font-family: 'Inter', system-ui, sans-serif;
+  background: var(--ink);
+  color: var(--text);
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+#root { min-height: 100vh; display: flex; flex-direction: column; }
